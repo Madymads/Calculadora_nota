@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de nota</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+}
+
+.widget {
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1 / 1;
+  margin: auto;
+  padding: 15px;
+  background: #FEEBF1;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  overflow: hidden;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  color: #DD7191;
+  font-size: clamp(15px, 4.5vw, 20px);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.subtitle {
+  text-align: center;
+  color: #DD7191;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.evaluations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.evaluation {
+  background: #FEDAE5;
+  border-radius: 17px;
+  padding: 9px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.evaluation-name {
+  color: #DD7191;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+}
+
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  color: #DD7191;
+  font-size: 9px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  background: #FFFFFF;
+  border: none;
+  outline: none;
+  border-radius: 9px;
+  padding: 5px;
+  text-align: center;
+  color: #777777;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.field input::-webkit-inner-spin-button,
+.field input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.field input:focus {
+  outline: 2px solid #FFBFD4;
+  outline-offset: 1px;
+}
+
+.result {
+  background: #FFBFD4;
+  border-radius: 18px;
+  padding: 8px;
+  text-align: center;
+  color: #DD7191;
+}
+
+.result-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.result-number {
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 2px 0;
+}
+
+.result-decoration {
+  font-size: 12px;
+}
+
+.message {
+  color: #DD7191;
+  font-size: 10px;
+  text-align: center;
+  min-height: 12px;
+}
+
+.reset-button {
+  width: 100%;
+  min-height: 36px;
+  background: #FFFFFF;
+  color: #DD7191;
+  border: none;
+  border-radius: 13px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.reset-button:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 340px) {
+  .widget {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .evaluation {
+    padding: 7px;
+    gap: 6px;
+  }
+
+  .evaluations {
+    gap: 7px;
+  }
+
+  .evaluation-name {
+    font-size: 10px;
+  }
+
+  .field label {
+    font-size: 8px;
+  }
+
+  .field input {
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .result-number {
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="widget">
+
+  <header>
+    <h1>Cᴀʟᴄᴜʟᴀᴅᴏʀᴀ ᴅᴇ ɴᴏᴛᴀ</h1>
+    <div class="subtitle">﹉﹉﹉﹉﹉୨♡୧﹉﹉﹉﹉﹉</div>
+  </header>
+
+  <main class="evaluations">
+
+    <section class="evaluation">
+      <div class="evaluation-name">Permanente 1</div>
+      <div class="fields">
+        <div class="field">
+          <label>PORCENTAJE</label>
+          <input type="number" class="weight" value="20" min="0" max="100">
+        </div>
+        <div class="field">
+          <label>NOTA / 20</label>
+          <input type="number" class="grade" min="0" max="20" step="0.01" placeholder="—">
+        </div>
+      </div>
+    </section>
+
+    <section class="evaluation">
+      <div class="evaluation-name">Permanente 2</div>
+      <div class="fields">
+        <div class="field">
+          <label>PORCENTAJE</label>
+          <input type="number" class="weight" value="20" min="0" max="100">
+        </div>
+        <div class="field">
+          <label>NOTA / 20</label>
+          <input type="number" class="grade" min="0" max="20" step="0.01" placeholder="—">
+        </div>
+      </div>
+    </section>
+
+    <section class="evaluation">
+      <div class="evaluation-name">Examen parcial</div>
+      <div class="fields">
+        <div class="field">
+          <label>PORCENTAJE</label>
+          <input type="number" class="weight" value="30" min="0" max="100">
+        </div>
+        <div class="field">
+          <label>NOTA / 20</label>
+          <input type="number" class="grade" min="0" max="20" step="0.01" placeholder="—">
+        </div>
+      </div>
+    </section>
+
+    <section class="evaluation">
+      <div class="evaluation-name">Examen final</div>
+      <div class="fields">
+        <div class="field">
+          <label>PORCENTAJE</label>
+          <input type="number" class="weight" value="30" min="0" max="100">
+        </div>
+        <div class="field">
+          <label>NOTA / 20</label>
+          <input type="number" class="grade" min="0" max="20" step="0.01" placeholder="—">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="result">
+    <div class="result-label">NOTA FINAL</div>
+    <div class="result-number" id="finalGrade">♡</div>
+    <div class="result-decoration">𑣲₍ᐢ. .ᐢ₎</div>
+  </section>
+
+  <div class="message" id="message"></div>
+
+  <button class="reset-button" id="resetButton">
+    ↻ Reiniciar notas
+  </button>
+
+</div>
+
+<script>
+const evaluations = document.querySelectorAll('.evaluation');
+const finalGrade = document.getElementById('finalGrade');
+const message = document.getElementById('message');
+
+function calculate() {
+  let totalWeight = 0;
+  let weightedSum = 0;
+  let allComplete = true;
+  let invalid = false;
+
+  evaluations.forEach(card => {
+    const weightInput = card.querySelector('.weight');
+    const gradeInput = card.querySelector('.grade');
+
+    const weight = Number(weightInput.value);
+    const gradeText = gradeInput.value.trim();
+
+    if (
+      weightInput.value.trim() === '' ||
+      !Number.isFinite(weight) ||
+      weight < 0 ||
+      weight > 100
+    ) {
+      invalid = true;
+    } else {
+      totalWeight += weight;
+    }
+
+    if (gradeText === '') {
+      allComplete = false;
+    } else {
+      const grade = Number(gradeText);
+
+      if (
+        !Number.isFinite(grade) ||
+        grade < 0 ||
+        grade > 20
+      ) {
+        invalid = true;
+      } else {
+        weightedSum += grade * weight;
+      }
+    }
+  });
+
+  if (invalid || totalWeight === 0) {
+    finalGrade.textContent = '♡';
+    message.textContent = 'Revisa los valores ingresados.';
+    return;
+  }
+
+  if (!allComplete) {
+    finalGrade.textContent = '♡';
+    message.textContent = '';
+    return;
+  }
+
+  if (totalWeight !== 100) {
+    message.textContent = 'Los porcentajes suman ' + totalWeight + '%.';
+  } else {
+    message.textContent = '';
+  }
+
+  const result = weightedSum / totalWeight;
+  finalGrade.textContent = result.toFixed(2);
+}
+
+document.querySelectorAll('input').forEach(input => {
+  input.addEventListener('input', calculate);
+});
+
+document.getElementById('resetButton').addEventListener('click', () => {
+  document.querySelectorAll('.grade').forEach(input => {
+    input.value = '';
+  });
+
+  finalGrade.textContent = '♡';
+  message.textContent = '';
+});
+
+calculate();
+</script>
+
+</body>
+</html>
